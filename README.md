@@ -626,7 +626,7 @@ A product requirement document is written in yaml (the top level key in the .yam
 
 Unlike the other document types, a PRD is document-like rather than graph-like. Saving a PRD renders a formatted markdown one-pager to `out/<file>.md` and a one-pager card to `out/<file>.svg` (no `.dot` file is produced). The usual lifecycle rules apply: `status: draft` routes output to `out/draft/`, and stale outputs from other statuses are removed. Any string value ending in `.md` creates a linked stub document in the sibling `docs/` directory, for long-form prose that doesn't belong in yaml.
 
-When a shared SPUD configuration is available, each PRD persona must match an ID in `spud.config.personas`. `supporting_ujs` must match adjacent `../ujs/` journey IDs, and NFR `applies_to` values must match functional requirement IDs in the same PRD.
+When a shared SPUD configuration is available, each PRD persona must match an ID in `spud.config.personas`. Persona IDs are offered as completions in block and inline lists. `supporting_ujs` must match adjacent `../ujs/` journey IDs, and NFR `applies_to` values must match functional requirement IDs in the same PRD.
 
 ```yaml
 prd:
