@@ -6,7 +6,7 @@ A VS Code extension. Search for "spud".
 
 ![](./resources/vscode.png)
 
-Opinionated user-journey-as-code and business-process-as-code guide rails (with write-time validation) for product designers in the AI era.
+Opinionated product design guide rails (with write-time validation) for product designers in the AI era.
 
 Problem: people set out to build a product without having fully thought through **what** they want to build. When there is ambiguity on **what** to build, many development iterations are burned as you figure-it-out-as-you-go.
 
@@ -18,6 +18,18 @@ SPUD's approach reduces iteration cycles and reduces the time it takes to build 
 
 
 ![SPUD](./resources/logo.png)
+
+## Types of processes that spud supports:
+
+1. business-process-as-code
+2. user-journey-as-code
+3. product-roadmap-as-code
+4. tokenomics-as-code
+5. product-requirement-document-as-code
+6. --more coming soon!--
+
+Note: Saving a PRD, BPAC, roadmap, tokenomics or UJAC document creates a default `config-spud.yaml` in its parent folder when no shared SPUD configuration exists there. The file starts with the shared personas, user acquisition stages and roles; existing shared configuration files are left untouched.
+
 
 ## Feature requests
 
@@ -67,16 +79,6 @@ Auto-rendered tokenomics (dot diagram):
 - Error Lens (usernamehw.errorlens)
 
 --------------------
-
-## Types of processes:
-
-1. business-process-as-code
-2. user-journey-as-code
-3. product-roadmap-as-code
-4. tokenomics-as-code
-5. product-requirement-document-as-code
-
-
 
 ## 1. business-process-as-code
 
@@ -525,7 +527,8 @@ roadmap:
 Roadmap documents also pass through `src/roadmap/semanticConstraints.ts` when
 opened, edited, or saved. It checks that roadmap ids are unique in the folder
 and, when a config file exists, that each `role_id` is one of
-`roadmap.config.roles[].role`.
+`spud.config.roles[].role` and each explicit item `group` matches a configured
+roadmap group ID.
 
 On save, each roadmap is rendered to `<output-directory>/<file>.dot` and
 `<output-directory>/<file>.svg`, using the status directories described above,
@@ -622,6 +625,8 @@ For an allocation of (N) tokens, the amount released is (Nf(t))
 A product requirement document is written in yaml (the top level key in the .yaml file should be "prd"). It captures the problem, goals, requirements and success metrics for a product area: the *what* and *why*, never the *how*.
 
 Unlike the other document types, a PRD is document-like rather than graph-like. Saving a PRD renders a formatted markdown one-pager to `out/<file>.md` and a one-pager card to `out/<file>.svg` (no `.dot` file is produced). The usual lifecycle rules apply: `status: draft` routes output to `out/draft/`, and stale outputs from other statuses are removed. Any string value ending in `.md` creates a linked stub document in the sibling `docs/` directory, for long-form prose that doesn't belong in yaml.
+
+When a shared SPUD configuration is available, each PRD persona must match an ID in `spud.config.personas`. `supporting_ujs` must match adjacent `../ujs/` journey IDs, and NFR `applies_to` values must match functional requirement IDs in the same PRD.
 
 ```yaml
 prd:
