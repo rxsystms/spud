@@ -255,21 +255,20 @@ Highly recommended: Error Lens VScode extension
 
 ### Configuration groups
 
-`ujac.config.groups` is an optional array in the configuration document. It may
-be omitted or set to `[]`. Each group requires a unique ALL-CAPS `id` (letters,
-digits, and underscores), a non-empty, non-whitespace `name` and `description`,
-and a six-digit RGB hex `color` (`#RRGGBB`). Unknown group fields are rejected.
+`spud.config.ujac.groups` is an optional array in the shared configuration document. It may be omitted or set to `[]`. Each group requires a unique ALL-CAPS `id` (letters, digits and underscores), a non-empty, non-whitespace `name` and `description` and a six-digit RGB hex `color` (`#RRGGBB`). Unknown group fields are rejected.
 
 ```yaml
-ujac:
+spud:
   config:
     user_acquisition_stages: []
     personas: []
-    groups:
-      - id: DEFAULT
-        name: Default group
-        description: General user journeys
-        color: '#aaffaa'
+    roles: []
+    ujac:
+      groups:
+        - id: DEFAULT
+          name: Default group
+          description: General user journeys
+          color: '#aaffaa'
 ```
 
 An explicit journey `ujac.group` is a group ID or a dot-separated path from
@@ -282,18 +281,9 @@ ujac:
   group: DEFAULT.SUB_GROUP
 ```
 
-This journey belongs to `SUB_GROUP` inside `DEFAULT`. Define both `DEFAULT`
-and `SUB_GROUP` as separate entries in `ujac.config.groups`; configuration IDs
-remain simple IDs, not dotted paths. Deeper nesting, such as
-`DEFAULT.SUB_GROUP.LEAF`, is supported. Nesting is defined by the journey path;
-the same configured group may appear under different parents as separate
-instances in the overview.
+This journey belongs to `SUB_GROUP` inside `DEFAULT`. Define both `DEFAULT` and `SUB_GROUP` as separate entries in `spud.config.ujac.groups`; configuration IDs remain simple IDs, not dotted paths. Deeper nesting, such as `DEFAULT.SUB_GROUP.LEAF`, is supported. Nesting is defined by the journey path; the same configured group may appear under different parents as separate instances in the overview.
 
-Every path segment must match a group `id` in the sibling
-`config.yaml`. Unknown IDs are highlighted at the group value, including when
-groups are empty, omitted, or no configuration exists. The group is optional;
-omitting it retains the schema's `DEFAULT` annotation without inserting or
-validating an implicit value.
+Every path segment must match a group `id` in the shared SPUD configuration in the parent resources directory. If no shared configuration exists, the extension also supports `ujac.config.groups` in a sibling `config.yaml` or `config.yml`. Unknown IDs are highlighted at the group value, including when groups are empty, omitted or no configuration exists. The group is optional; omitting it retains the schema's `DEFAULT` annotation without inserting or validating an implicit value.
 
 ### Alternate paths in a journey
 
