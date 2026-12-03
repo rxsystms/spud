@@ -78,6 +78,10 @@ Auto-rendered tokenomics (dot diagram):
 - Redhat yaml extension
 - Error Lens (usernamehw.errorlens)
 
+### Strike-through cues
+
+Wrap YAML text in `~~...~~` to show it struck through and faded in the editor, with the markers hidden but still occupying space. If the marked text is part of an array item, the entire item is faded, including object entries such as NFRs. All renderers omit marked scalar fields and array entries from generated DOT and SVG output and from PRD Markdown, without changing the source YAML. Marked items in nested lists are omitted without removing their unmarked parent. Remaining content must still satisfy rendering constraints, including valid step references and token allocations summing to total supply. PRD functional and non-functional requirement IDs may be wrapped without triggering a schema pattern error; NFR references use the unwrapped functional requirement ID.
+
 --------------------
 
 ## 1. business-process-as-code
