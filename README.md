@@ -622,6 +622,10 @@ Unlike the other document types, a PRD is document-like rather than graph-like. 
 
 When a shared SPUD configuration is available, each PRD persona must match an ID in `spud.config.personas`. Persona IDs are offered as completions in block and inline lists. `supporting_ujs` must match adjacent `../ujs/` journey IDs, and NFR `applies_to` values must match functional requirement IDs in the same PRD.
 
+Functional requirements require only `id` and `description`; `name` is not supported. `priority` and `acceptance_criteria` are optional. When present, `acceptance_criteria` must contain at least one criterion. PRD priority text is coloured in the YAML editor and SVG: `must` red, `should` orange, `could` yellow and `wont` blue. Other Spud document types are unchanged.
+
+Non-functional requirements also require only `id` and `description`; `category`, `priority` and `target` are optional. When supplied, these fields must still satisfy their enum or non-empty string constraints. Omit an optional field rather than leaving its YAML value blank.
+
 ```yaml
 prd:
   id: BROWSE_CATALOGUE
@@ -638,17 +642,16 @@ prd:
     - Signup, login, payments
   functional_requirements:        # WHAT the system does
     - id: REQ_CATALOGUE_VIEW
-      name: Browse catalogue without account
       description: PUBLIC can view all active listings with no auth.
-      priority: must              # MoSCoW: must | should | could | wont
-      acceptance_criteria:
+      priority: must              # optional MoSCoW: must | should | could | wont
+      acceptance_criteria:        # optional
         - Catalogue renders within 2s on first load
   non_functional_requirements:    # HOW WELL it does it
     - id: NFR_LOAD_TIME
-      category: performance       # performance | security | usability | accessibility | localisation | reliability | scalability | compliance
+      category: performance       # optional: performance | security | usability | accessibility | localisation | reliability | scalability | compliance
       description: Catalogue page is fast on typical connections.
-      priority: must
-      target: p95 first contentful paint < 2s   # a measurable target is required
+      priority: must              # optional
+      target: p95 first contentful paint < 2s   # optional measurable target
   success_metrics:
     - 40% of visitors view 3+ properties
 ```
