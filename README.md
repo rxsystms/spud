@@ -622,9 +622,11 @@ Unlike the other document types, a PRD is document-like rather than graph-like. 
 
 When a shared SPUD configuration is available, each PRD persona must match an ID in `spud.config.personas`. Persona IDs are offered as completions in block and inline lists. `supporting_ujs` must match adjacent `../ujs/` journey IDs, and NFR `applies_to` values must match functional requirement IDs in the same PRD.
 
-Functional requirements require only `id` and `description`; `name` is not supported. `priority` and `acceptance_criteria` are optional. When present, `acceptance_criteria` must contain at least one criterion. PRD priority text is coloured in the YAML editor and SVG: `must` red, `should` orange, `could` yellow and `wont` blue. Other Spud document types are unchanged.
+Functional requirements require only `id` and `description`; `name` is not supported. `priority` and `acceptance_criteria` are optional. When present, `acceptance_criteria` must contain at least one criterion. PRD priority text is coloured in the YAML editor and SVG: `must` red, `should` orange, `could` yellow and `wont` blue.
 
 Non-functional requirements also require only `id` and `description`; `category`, `priority` and `target` are optional. When supplied, these fields must still satisfy their enum or non-empty string constraints. Omit an optional field rather than leaving its YAML value blank.
+
+PRDs, UJACs, BPACs, roadmaps and tokenomics documents accept an optional `open_questions` list. Non-empty questions appear in purple in generated outputs and add a purple `?` file decoration in the VS Code Explorer.
 
 ```yaml
 prd:
