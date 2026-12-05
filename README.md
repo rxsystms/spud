@@ -626,7 +626,7 @@ Functional requirements require only `id` and `description`; `name` is not suppo
 
 Non-functional requirements also require only `id` and `description`; `category`, `priority` and `target` are optional. When supplied, these fields must still satisfy their enum or non-empty string constraints. Omit an optional field rather than leaving its YAML value blank.
 
-PRDs, UJACs, BPACs, roadmaps and tokenomics documents accept an optional `open_questions` list. Non-empty questions appear in purple in generated outputs and add a purple `?` file decoration in the VS Code Explorer.
+PRDs, UJACs, BPACs, roadmaps and tokenomics documents accept an optional `open_questions` list. Non-empty questions appear in purple in the YAML editor and generated outputs and add a purple `?` file decoration in the VS Code Explorer.
 
 ```yaml
 prd:
