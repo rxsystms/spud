@@ -26,10 +26,15 @@ SPUD's approach reduces iteration cycles and reduces the time it takes to build 
 3. product-roadmap-as-code
 4. tokenomics-as-code
 5. product-requirement-document-as-code
-6. --more coming soon!--
+6. vision-as-code
+7. design-as-code
+8. --more coming soon!--
 
 Note: Saving a PRD, BPAC, roadmap, tokenomics or UJAC document creates a default `config-spud.yaml` in its parent folder when no shared SPUD configuration exists there. The file starts with the shared personas, user acquisition stages and roles; existing shared configuration files are left untouched.
 
+Visual design documents use `spud.design`. Opening one fills missing template fields; saving generates Markdown in `out/` for active designs and the corresponding status subfolder for drafts and retired designs. Moodboard URLs are written as links and local images are embedded; missing local images produce warnings. Design open questions are highlighted in purple, and struck-through content is omitted from the generated Markdown.
+
+All document types use `spud` as the top-level YAML key, followed by the type key, for example `spud.bpac`, `spud.ujac`, `spud.roadmap`, `spud.tokenomics`, `spud.prd`, `spud.vision` and `spud.design`.
 
 ## Feature requests
 
@@ -80,7 +85,7 @@ Auto-rendered tokenomics (dot diagram):
 
 ### Strike-through cues
 
-Wrap YAML text in `~~...~~` to show it struck through and faded in the editor, with the markers hidden but still occupying space. If the marked text is part of an array item, the entire item is faded, including object entries such as NFRs. All renderers omit marked scalar fields and array entries from generated DOT and SVG output and from PRD Markdown, without changing the source YAML. Marked items in nested lists are omitted without removing their unmarked parent. Remaining content must still satisfy rendering constraints, including valid step references and token allocations summing to total supply. PRD functional and non-functional requirement IDs may be wrapped without triggering a schema pattern error; NFR references use the unwrapped functional requirement ID.
+Wrap YAML text in `~~...~~` to show it struck through and faded in the editor, with the markers hidden but still occupying space. If the marked text is part of an array item, the entire item is faded, including object entries such as NFRs. All renderers omit marked scalar fields and array entries from generated DOT and SVG output and from PRD and visual-design Markdown, without changing the source YAML. Marked items in nested lists are omitted without removing their unmarked parent. Remaining content must still satisfy rendering constraints, including valid step references and token allocations summing to total supply. PRD functional and non-functional requirement IDs may be wrapped without triggering a schema pattern error; NFR references use the unwrapped functional requirement ID.
 
 --------------------
 
@@ -92,7 +97,7 @@ Business processes are written in .yaml
 
 BPAC is a minimalist, opinionated user journey format.
 
-A business process is written in yaml (the top level key in the .yaml file should be "bpac") and is designed to be written by and read by non-expert humans, while simultaneously being easily interpreted by a machine.
+A business process is written in yaml under `spud.bpac` and is designed to be written by and read by non-expert humans, while simultaneously being easily interpreted by a machine.
 
 This is a VS Code extension for validating Business-Process-As-Code (BPAC) YAML files.
 
@@ -144,20 +149,21 @@ and `out/groups.svg` with a **Business processes** header. All sibling BPAC
 processes (`.yaml` and `.yml`) appear as ellipses labelled with filename, process
 ID, and name, enclosed by their configured coloured groups.
 
-Define optional groups in `bpac.config.groups` in `config.yaml` or `config.yml`:
+Define optional groups in `spud.bpac.config.groups` in `config.yaml` or `config.yml`:
 
 ```yaml
-bpac:
-  config:
-    groups:
-      - id: DEFAULT
-        name: Default group
-        description: General business processes
-        color: '#aaffaa'
-      - id: SALES
-        name: Sales
-        description: Sales processes
-        color: '#aaddff'
+spud:
+  bpac:
+    config:
+      groups:
+        - id: DEFAULT
+          name: Default group
+          description: General business processes
+          color: '#aaffaa'
+        - id: SALES
+          name: Sales
+          description: Sales processes
+          color: '#aaddff'
 ```
 
 Assign a process using `bpac.process.group: DEFAULT.SALES`. Each segment must
@@ -239,7 +245,7 @@ User journeys are written in .yaml
 
 UJAC is a minimalist, opinionated user journey format.
 
-A user journey is written in yaml (the top level key in the .yaml file should be "ujac") and is designed to be written by and read by non-expert humans, while simultaneously being easily interpreted by a machine.
+A user journey is written in yaml under `spud.ujac` and is designed to be written by and read by non-expert humans, while simultaneously being easily interpreted by a machine.
 
 This is a VS Code extension for validating User-Journey-As-Code (UJAC) YAML files.
 
@@ -275,23 +281,24 @@ spud:
           color: '#aaffaa'
 ```
 
-An explicit journey `ujac.group` is a group ID or a dot-separated path from
+An explicit journey `spud.ujac.group` is a group ID or a dot-separated path from
 the outermost group to the innermost subgroup, such as:
 
 ```yaml
-ujac:
-  # Other journey fields omitted
-  id: BROWSE_WEB3
-  group: DEFAULT.SUB_GROUP
+spud:
+  ujac:
+    # Other journey fields omitted
+    id: BROWSE_WEB3
+    group: DEFAULT.SUB_GROUP
 ```
 
 This journey belongs to `SUB_GROUP` inside `DEFAULT`. Define both `DEFAULT` and `SUB_GROUP` as separate entries in `spud.config.ujac.groups`; configuration IDs remain simple IDs, not dotted paths. Deeper nesting, such as `DEFAULT.SUB_GROUP.LEAF`, is supported. Nesting is defined by the journey path; the same configured group may appear under different parents as separate instances in the overview.
 
-Every path segment must match a group `id` in the shared SPUD configuration in the parent resources directory. If no shared configuration exists, the extension also supports `ujac.config.groups` in a sibling `config.yaml` or `config.yml`. Unknown IDs are highlighted at the group value, including when groups are empty, omitted or no configuration exists. The group is optional; omitting it retains the schema's `DEFAULT` annotation without inserting or validating an implicit value.
+Every path segment must match a group `id` in the shared SPUD configuration in the parent resources directory. If no shared configuration exists, the extension also supports `spud.ujac.config.groups` in a sibling `config.yaml` or `config.yml`. Unknown IDs are highlighted at the group value, including when groups are empty, omitted or no configuration exists. The group is optional; omitting it retains the schema's `DEFAULT` annotation without inserting or validating an implicit value.
 
 ### Alternate paths in a journey
 
-In `ujac.journey_steps`, omit `path` or set it to `0` for a step on the main
+In `spud.ujac.journey_steps`, omit `path` or set it to `0` for a step on the main
 journey. Use a positive integer for an alternate branch. Consecutive steps with
 the same positive value make up that branch. The branch replaces the immediately
 preceding happy-path step, forks from the happy-path step before it (or the
@@ -300,31 +307,32 @@ below keeps `FIRST_IMPRESSION` on the main path and provides an alternate route
 through `COMPARE_OPTIONS` and `REVIEW_DETAILS` before `UNDERSTAND`:
 
 ```yaml
-ujac:
-  journey_steps:
-    - id: AWARENESS
-      name: Become aware
-      touchpoints: []
-      emotions: []
-    - id: FIRST_IMPRESSION
-      name: Form a first impression
-      touchpoints: []
-      emotions: []
-    - id: COMPARE_OPTIONS
-      name: Compare options
-      path: 1
-      touchpoints: []
-      emotions: []
-    - id: REVIEW_DETAILS
-      name: Review details
-      path: 1
-      touchpoints: []
-      emotions: []
-    - id: UNDERSTAND
-      name: Understand the offer
-      path: 0
-      touchpoints: []
-      emotions: []
+spud:
+  ujac:
+    journey_steps:
+      - id: AWARENESS
+        name: Become aware
+        touchpoints: []
+        emotions: []
+      - id: FIRST_IMPRESSION
+        name: Form a first impression
+        touchpoints: []
+        emotions: []
+      - id: COMPARE_OPTIONS
+        name: Compare options
+        path: 1
+        touchpoints: []
+        emotions: []
+      - id: REVIEW_DETAILS
+        name: Review details
+        path: 1
+        touchpoints: []
+        emotions: []
+      - id: UNDERSTAND
+        name: Understand the offer
+        path: 0
+        touchpoints: []
+        emotions: []
 ```
 
 Here, `path: 0` is equivalent to omitting `path`. A different positive value,
@@ -433,25 +441,26 @@ unknown group references are reported as rendering errors.
 
 Specify a product roadmap in .yaml file format.
 
-root key of the `.yaml` file should be: `roadmap:`
+The roadmap document is nested under `spud.roadmap`.
 
 The root value is one roadmap object with an `items` array. The bundled
 `resources/roadmap.schema.json` is registered automatically for YAML files with
-a root `roadmap:` key. Each roadmap accepts only `id`, `version`, `status`, `title`,
+a `spud.roadmap` key. Each roadmap accepts only `id`, `version`, `status`, `title`,
 `description`, `role_id`, and `items` keys; unknown keys are rejected.
 Legacy arrays of roadmaps are still supported, but all entries must have the
 same status because they share one rendered file.
 
 ```yaml
-roadmap:
-  id: PRODUCT_ROADMAP
-  version: 0.0.1
-  status: draft
-  title: Product roadmap
-  items:
-    - title: Initial release
-      description: Launch core features
-      date: '2027-01-01'
+spud:
+  roadmap:
+    id: PRODUCT_ROADMAP
+    version: 0.0.1
+    status: draft
+    title: Product roadmap
+    items:
+      - title: Initial release
+        description: Launch core features
+        date: '2027-01-01'
 ```
 
 Each item accepts only the following fields:
@@ -476,27 +485,28 @@ For example, these alternate milestones form path `1` between the two main-path
 items:
 
 ```yaml
-roadmap:
-  items:
-    - title: Define the approach
-      description: Agree on the main direction.
-      date: '2027-01-01'
-    - title: Build the initial option
-      description: Continue along the main roadmap.
-      date: '2027-02-01'
-      # path: 0 # optional - default is 0
-    - title: Evaluate an alternative
-      description: Explore a different implementation.
-      date: '2027-02-15'
-      path: 1
-    - title: Validate the alternative
-      description: Check the alternate implementation.
-      date: '2027-03-01'
-      path: 1
-    - title: Launch
-      description: Deliver the selected outcome.
-      date: '2027-04-01'
-      path: 0
+spud:
+  roadmap:
+    items:
+      - title: Define the approach
+        description: Agree on the main direction.
+        date: '2027-01-01'
+      - title: Build the initial option
+        description: Continue along the main roadmap.
+        date: '2027-02-01'
+        # path: 0 # optional - default is 0
+      - title: Evaluate an alternative
+        description: Explore a different implementation.
+        date: '2027-02-15'
+        path: 1
+      - title: Validate the alternative
+        description: Check the alternate implementation.
+        date: '2027-03-01'
+        path: 1
+      - title: Launch
+        description: Deliver the selected outcome.
+        date: '2027-04-01'
+        path: 0
 ```
 
 The main route continues through **Build the initial option** to **Launch**.
@@ -507,15 +517,16 @@ sparse and do not have to form a sequence.
 Groups and roles are configured in a sibling `config.yml` (or `config.yaml`):
 
 ```yaml
-roadmap:
-  config:
-    groups:
-    - id: 0               # number, matched against item `group`
-      name: Default Group # string
-      color: '#2563EB'    # #RRGGBB
-    roles:
-    - role: CEO           # ALL CAPS
-      color: '#7C3AED'    # #RRGGBB
+spud:
+  roadmap:
+    config:
+      groups:
+        - id: 0               # number, matched against item `group`
+          name: Default Group # string
+          color: '#2563EB'    # #RRGGBB
+      roles:
+        - role: CEO           # ALL CAPS
+          color: '#7C3AED'    # #RRGGBB
 ```
 
 Roadmap documents also pass through `src/roadmap/semanticConstraints.ts` when
@@ -550,7 +561,7 @@ UJAC, any string ending in `.md` becomes a link and an empty
 
 Specify the tokenomics of your token in .yaml file fomat.
 
-The root key of your `.yaml` file should be `tokenomics:`
+The tokenomics document is nested under `spud.tokenomics`.
 
 The required `version` field is a SemVer 2.0.0 string, such as `0.0.0` or
 `1.2.3-rc.1+build.42`, matching the version convention in the other formats.
@@ -616,7 +627,7 @@ For an allocation of (N) tokens, the amount released is (Nf(t))
 
 ## 5. prd (product requirements document)
 
-A product requirement document is written in yaml (the top level key in the .yaml file should be "prd"). It captures the problem, goals, requirements and success metrics for a product area: the *what* and *why*, never the *how*.
+A product requirement document is written in yaml under `spud.prd`. It captures the problem, goals, requirements and success metrics for a product area: the *what* and *why*, never the *how*.
 
 Unlike the other document types, a PRD is document-like rather than graph-like. Saving a PRD renders a formatted markdown one-pager to `out/<file>.md` and a one-pager card to `out/<file>.svg` (no `.dot` file is produced). The usual lifecycle rules apply: `status: draft` routes output to `out/draft/`, and stale outputs from other statuses are removed. Any string value ending in `.md` creates a linked stub document in the sibling `docs/` directory, for long-form prose that doesn't belong in yaml.
 
@@ -626,25 +637,26 @@ Functional requirements require only `id` and `description`; `name` is not suppo
 
 Non-functional requirements also require only `id` and `description`; `category`, `priority` and `target` are optional. When supplied, these fields must still satisfy their enum or non-empty string constraints. Omit an optional field rather than leaving its YAML value blank.
 
-PRDs, UJACs, BPACs, roadmaps and tokenomics documents accept an optional `open_questions` list. Non-empty questions appear in purple in the YAML editor and generated outputs and add a purple `?` file decoration in the VS Code Explorer.
+PRDs, visions, UJACs, BPACs, roadmaps and tokenomics documents accept an optional `open_questions` list. Non-empty questions appear in purple in the YAML editor and generated outputs and add a purple `?` file decoration in the VS Code Explorer.
 
 ```yaml
-prd:
-  id: BROWSE_CATALOGUE
-  version: 0.0.1
-  status: draft
-  name: Public property catalogue browsing
-  description: One-line purpose of this PRD.
-  problem: >
-    The user or business pain being solved.
-  personas: [PUBLIC]
-  goals:
-    - Establish trust in the platform
-  non_goals:
-    - Signup, login, payments
-  functional_requirements:        # WHAT the system does
-    - id: REQ_CATALOGUE_VIEW
-      description: PUBLIC can view all active listings with no auth.
+spud:
+  prd:
+    id: BROWSE_CATALOGUE
+    version: 0.0.1
+    status: draft
+    name: Public property catalogue browsing
+    description: One-line purpose of this PRD.
+    problem: >
+      The user or business pain being solved.
+    personas: [PUBLIC]
+    goals:
+      - Establish trust in the platform
+    non_goals:
+      - Signup, login, payments
+    functional_requirements:        # WHAT the system does
+      - id: REQ_CATALOGUE_VIEW
+        description: PUBLIC can view all active listings with no auth.
       priority: must              # optional MoSCoW: must | should | could | wont
       acceptance_criteria:        # optional
         - Catalogue renders within 2s on first load
@@ -660,3 +672,16 @@ prd:
 
 Optional sections: `dependencies`, `risks` (with 1-10 `severity`), `open_questions`, `milestones` and `supporting_ujs` (cross-references to `ujac.id` values).
 
+
+## 6. Vision -as-code
+
+A vision is written in YAML under `spud.vision`. Spud provides schema-based field completion and validation for every required field, plus status completion.
+The `id` must use the standard uppercase identifier format, `version` must be SemVer and `status` must be `draft`, `active` or `retired`. Optional `open_questions` are highlighted in purple in the YAML editor and generated Markdown.
+
+A vision is a long-lived document and changes infrequently.
+
+When a vision YAML file is first opened, Spud fills in any missing required fields and adds the hierarchy-of-needs ladder with its explanatory comments. Existing field values are preserved. Saving or opening the file generates `out/<file>.md`; draft and retired visions are written to `out/draft/` and `out/retired/`.
+
+## 7. DESIGN.md -as-code
+
+.yaml rails to help you write a DESIGN.md file
