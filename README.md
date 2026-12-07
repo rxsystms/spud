@@ -26,7 +26,7 @@ SPUD's approach reduces iteration cycles and reduces the time it takes to build 
 3. product-roadmap-as-code
 4. tokenomics-as-code
 5. product-requirement-document-as-code
-6. vision-as-code
+6. strategic_foundation-as-code
 7. design-as-code
 8. --more coming soon!--
 
@@ -34,7 +34,7 @@ Note: Saving a PRD, BPAC, roadmap, tokenomics or UJAC document creates a default
 
 Visual design documents use `spud.design`. Opening one fills missing template fields; saving generates Markdown in `out/` for active designs and the corresponding status subfolder for drafts and retired designs. `branding.logo` and moodboard images are local image paths relative to the design YAML file and are embedded in Markdown; missing files produce warnings. Moodboard URLs are written as links. Set `branding.pallette` to quoted, comma-delimited `#RRGGBB` or `#RRGGBBAA` colors, for example `"#3300ff, #008800, #ff000080"`; the first is primary and the second is secondary. The Markdown embeds a generated palette SVG with progressively smaller swatches up to the fourth color. Subsequent swatches have the same width as the fourth, and transparent colors appear over a checkerboard. Design open questions are highlighted in purple, and struck-through content is omitted from the generated Markdown.
 
-All document types use `spud` as the top-level YAML key, followed by the type key, for example `spud.bpac`, `spud.ujac`, `spud.roadmap`, `spud.tokenomics`, `spud.prd`, `spud.vision` and `spud.design`.
+All document types use `spud` as the top-level YAML key, followed by the type key, for example `spud.bpac`, `spud.ujac`, `spud.roadmap`, `spud.tokenomics`, `spud.prd`, `spud.strategic_foundation` and `spud.design`.
 
 ## Feature requests
 
@@ -673,14 +673,14 @@ spud:
 Optional sections: `dependencies`, `risks` (with 1-10 `severity`), `open_questions`, `milestones` and `supporting_ujs` (cross-references to `ujac.id` values).
 
 
-## 6. Vision -as-code
+## 6. Strategic foundation-as-code
 
-A vision is written in YAML under `spud.vision`. Spud provides schema-based field completion and validation for every required field, plus status completion.
+A strategic foundation is written in YAML under `spud.strategic_foundation`. Spud provides schema-based field completion and validation for every required field, plus status completion.
 The `id` must use the standard uppercase identifier format, `version` must be SemVer and `status` must be `draft`, `active` or `retired`. Optional `open_questions` are highlighted in purple in the YAML editor and generated Markdown.
 
-A vision is a long-lived document and changes infrequently.
+A strategic_foundation is a long-lived document and changes infrequently.
 
-When a vision YAML file is first opened, Spud fills in any missing required fields and adds the hierarchy-of-needs ladder with its explanatory comments. Existing field values are preserved. Saving or opening the file generates `out/<file>.md`; draft and retired visions are written to `out/draft/` and `out/retired/`.
+When a `spud.strategic_foundation` YAML file is first opened, Spud fills in any missing required fields, adds coaching comments to the vision, mission, values, value proposition and USP fields, and adds the hierarchy-of-needs ladder with its explanatory comments. Existing field values are preserved. Saving or opening the file generates `out/<file>.md`; draft and retired strategic foundations are written to `out/draft/` and `out/retired/`.
 
 ## 7. DESIGN.md -as-code
 
