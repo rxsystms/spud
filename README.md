@@ -32,9 +32,11 @@ SPUD's approach reduces iteration cycles and reduces the time it takes to build 
 
 Note: Saving a PRD, BPAC, roadmap, tokenomics or UJAC document creates a default `config-spud.yaml` in its parent folder when no shared SPUD configuration exists there. The file starts with the shared personas, user acquisition stages and roles; existing shared configuration files are left untouched.
 
+UJAC `user_acquisition_stage` values autocomplete from the IDs in `spud.config.user_acquisition_stages`, both for a single value and for list entries.
+
 Visual design documents use `spud.design`. Opening one fills missing template fields and adds coaching comments above `intent` and `principles`; saving generates Markdown in `out/` for active designs and the corresponding status subfolder for drafts and retired designs. The `branding` section captures the brand's personality, logo, palette and typography. `branding.logo` and moodboard images are local image paths relative to the design YAML file and are embedded in Markdown; missing files produce warnings. Each layout page may optionally set `uj` to a sibling UJAC ID from `../ujs/*.y[a]ml`; Spud autocompletes available IDs and validates references. Moodboard URLs are written as links. Set `branding.pallette` to quoted, comma-delimited `#RRGGBB` or `#RRGGBBAA` colors, for example `"#3300ff, #008800, #ff000080"`; the first is primary and the second is secondary. The Markdown embeds a generated palette SVG with progressively smaller swatches up to the fourth color. Subsequent swatches have the same width as the fourth, and transparent colors appear over a checkerboard. Design open questions are highlighted in purple, and struck-through content is omitted from the generated Markdown.
 
-All document types use `spud` as the top-level YAML key, followed by the type key, for example `spud.bpac`, `spud.ujac`, `spud.roadmap`, `spud.tokenomics`, `spud.prd`, `spud.strategic_foundation` and `spud.design`.
+All document types use `spud` as the top-level YAML key, followed by the type key, for example `spud.bpac`, `spud.ujac`, `spud.roadmap`, `spud.tokenomics`, `spud.prd`, `spud.strategic_foundation` and `spud.design`. Active YAML statuses are highlighted dark green in the editor and display a green check mark beside the file in the VS Code Explorer.
 
 ## Feature requests
 
