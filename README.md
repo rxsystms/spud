@@ -36,7 +36,7 @@ UJAC `user_acquisition_stage` values autocomplete from the IDs in `spud.config.u
 
 Visual design documents use `spud.design`. Opening one fills missing template fields and adds coaching comments above `intent` and `principles`; saving generates Markdown in `out/` for active designs and the corresponding status subfolder for drafts and retired designs. The `branding` section captures the brand's personality, logo, palette and typography. `branding.logo` and moodboard images are local image paths relative to the design YAML file and are embedded in Markdown; missing files produce warnings. Each layout page may optionally set `uj` to a sibling UJAC ID from `../ujs/*.y[a]ml`; Spud autocompletes available IDs and validates references. Moodboard URLs are written as links. Set `branding.pallette` to quoted, comma-delimited `#RRGGBB` or `#RRGGBBAA` colors, for example `"#3300ff, #008800, #ff000080"`; the first is primary and the second is secondary. The Markdown embeds a generated palette SVG with progressively smaller swatches up to the fourth color. Subsequent swatches have the same width as the fourth, and transparent colors appear over a checkerboard. Design open questions are highlighted in purple, and struck-through content is omitted from the generated Markdown.
 
-All document types use `spud` as the top-level YAML key, followed by the type key, for example `spud.bpac`, `spud.ujac`, `spud.roadmap`, `spud.tokenomics`, `spud.prd`, `spud.strategic_foundation` and `spud.design`. Active YAML statuses are highlighted dark green in the editor and display a green check mark beside the file in the VS Code Explorer.
+All document types use `spud` as the top-level YAML key, followed by the type key, for example `spud.bpac`, `spud.ujac`, `spud.roadmap`, `spud.tokenomics`, `spud.prd`, `spud.strategic_foundation` and `spud.design`. Active YAML statuses are highlighted dark green in the editor and display a green check mark beside the file in the VS Code Explorer. Frozen YAML statuses (`status: frozen`) indicate a feature is on hold (may be unfrozen later; do not generate), are highlighted dark blue in the editor, tint the filename dark blue with an `F` badge in the Explorer, and route generated outputs to `out/frozen/`.
 
 ## Feature requests
 
@@ -678,11 +678,11 @@ Optional sections: `dependencies`, `risks` (with 1-10 `severity`), `open_questio
 ## 6. Strategic foundation-as-code
 
 A strategic foundation is written in YAML under `spud.strategic_foundation`. Spud provides schema-based field completion and validation for every required field, plus status completion.
-The `id` must use the standard uppercase identifier format, `version` must be SemVer and `status` must be `draft`, `active` or `retired`. Optional `open_questions` are highlighted in purple in the YAML editor and generated Markdown.
+The `id` must use the standard uppercase identifier format, `version` must be SemVer and `status` must be `draft`, `active`, `frozen` or `retired`. Optional `open_questions` are highlighted in purple in the YAML editor and generated Markdown.
 
 A strategic_foundation is a long-lived document and changes infrequently.
 
-When a `spud.strategic_foundation` YAML file is first opened, Spud fills in any missing required fields, adds coaching comments to the vision, mission, values, value proposition and USP fields, and adds the hierarchy-of-needs ladder with its explanatory comments. Existing field values are preserved. Saving or opening the file generates `out/<file>.md`; draft and retired strategic foundations are written to `out/draft/` and `out/retired/`.
+When a `spud.strategic_foundation` YAML file is first opened, Spud fills in any missing required fields, adds coaching comments to the vision, mission, values, value proposition and USP fields, and adds the hierarchy-of-needs ladder with its explanatory comments. Existing field values are preserved. Saving or opening the file generates `out/<file>.md`; draft, frozen and retired strategic foundations are written to `out/draft/`, `out/frozen/` and `out/retired/`.
 
 ## 7. DESIGN.md -as-code
 
