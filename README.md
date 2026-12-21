@@ -8,6 +8,8 @@ A VS Code extension. Search for "spud".
 
 Opinionated product design guide rails (with write-time validation) for product designers in the AI era.
 
+Forcing structured, schema-validated decisions on personas, journeys, priorities, tokenomics math and design, before codegen, saves massive iteration burn.
+
 Problem: people set out to build a product without having fully thought through **what** they want to build. When there is ambiguity on **what** to build, many development iterations are burned as you figure-it-out-as-you-go.
 
 Solution: SPUD is a specification-first approach to product development that guides you (in an opinionated way) to create user journey and business process flows *up-front*; thereby making it easier for an AI to know **what** you want and build more effectively.
@@ -15,6 +17,14 @@ Solution: SPUD is a specification-first approach to product development that gui
 SPUD enables you to quickly generate flow diagrams that are both human (.svg files) and machine -readable (.dot files). Machine-readable product and business specifications can be used to more effectively guide an AI agent towards building a well-specified product. 
 
 SPUD's approach reduces iteration cycles and reduces the time it takes to build an end-to-end product while forcing you, a human, to *think up-front* and articulate at a high level **what** you're building *prior* to any implementation.
+
+- Compiler-like checks for product thinking: Cross-file referential integrity (DESIGN → UJ → BP, PRD → personas/FUNC_REQ, tokenomics segment sum = total_supply, duplicate ID detection) catches contradictions at write-time instead of mid-build.
+
+- Superb human + AI authoring UX: Soft-deleting with ~~...~~, purple open_questions, and explicit lifecycle states (draft / active / frozen / retired) give an AI agent unambiguous instructions on what to build, what to skip, and what's still undecided — without losing history.
+
+- git-native & dual-readable: Plain YAML diffs cleanly in PRs, while auto-generated SVGs/Markdown let humans review visually without maintaining separate Figma/Notion/Confluence docs.
+
+Tip: don't over-specify spud boilerplate. If you have a simple page (e.g. terms and conditions, contact page, etc.) stay lean on the spec and keep the momentum high and don't bother writing boilerplate.
 
 
 ![SPUD](./resources/logo.png)
@@ -664,7 +674,7 @@ spud:
         - Catalogue renders within 2s on first load
   non_functional_requirements:    # HOW WELL it does it
     - id: NFR_LOAD_TIME
-      category: performance       # optional: performance | security | usability | accessibility | localisation | reliability | scalability | compliance
+      category: performance       # optional: performance | security | usability | accessibility | localisation | reliability | scalability | compliance | analytics | developer
       description: Catalogue page is fast on typical connections.
       priority: must              # optional
       target: p95 first contentful paint < 2s   # optional measurable target
